@@ -43,8 +43,8 @@ Transform your live webcam feed into mesmerizing ASCII art in real-time! This Py
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/adityasah2030/ASCII-webcam.git
-cd ASCII-webcam
+git clone https://github.com/adityasah2030/ascii-webcam.git
+cd ascii-webcam
 ```
 
 ### 2. Install Dependencies
@@ -59,7 +59,7 @@ pip install opencv-python pillow numpy
 
 ### 3. Run the Application
 ```bash
-python ascii_webcam.py
+python main.py
 ```
 
 ## 🎮 Usage
@@ -78,7 +78,7 @@ python ascii_webcam.py
 
 1. **Launch** the application
 ```bash
-   python ascii_webcam.py
+   python main.py
 ```
 
 2. **Position yourself** in front of the webcam
@@ -122,7 +122,7 @@ Saves both image and text formats with timestamp
 
 ### Change ASCII Character Set
 
-Edit line 23 in `ascii_webcam.py`:
+Edit line 27 in `main.py`:
 ```python
 # For more detail (extended character set)
 ASCII_CHARS = ['█', '▓', '▒', '░', '@', '#', '%', '*', '+', '=', '-', ':', '.', ' ']
@@ -133,24 +133,24 @@ ASCII_CHARS = ['@', '#', '*', '.', ' ']
 
 ### Adjust Default ASCII Width
 
-Edit line 255:
+Edit line 262:
 ```python
 ascii_width = 160  # Change this value (60-240 recommended)
 ```
 
 ### Modify Camera Resolution
 
-Edit lines 250-251:
+Edit lines 257-258:
 ```python
-cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)  # Width in pixels
-cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)  # Height in pixels
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)  # Width in pixels
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)  # Height in pixels
 ```
 
 ### Change Font Size
 
-Edit line 268:
+Edit line 275:
 ```python
-ascii_image = create_ascii_image(ascii_art, font_size=10)  # Increase for larger text
+ascii_image = create_ascii_image(ascii_art, font_size=7)  # Increase for larger text
 ```
 
 ## 🐛 Troubleshooting
@@ -247,7 +247,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Aditya Sah** - [@adityasah2030](https://github.com/adityasah2030)
 
-Project Link: [https://github.com/adityasah2030/ASCII-webcam](https://github.com/adityasah2030/ASCII-webcam)
+Project Link: [https://github.com/adityasah2030/ascii-webcam](https://github.com/adityasah2030/ascii-webcam)
 
 ---
 
