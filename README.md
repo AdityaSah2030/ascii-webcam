@@ -43,7 +43,7 @@ Transform your live webcam feed into mesmerizing ASCII art in real-time! This Py
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/adityasah2030/ascii-webcam.git
+git clone https://github.com/AdityaSah2030/ascii-webcam.git
 cd ascii-webcam
 ```
 
@@ -245,9 +245,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📧 Contact
 
-**Aditya Sah** - [@adityasah2030](https://github.com/adityasah2030)
+**Aditya Sah** - [@AdityaSah2030](https://github.com/AdityaSah2030)
 
-Project Link: [https://github.com/adityasah2030/ascii-webcam](https://github.com/adityasah2030/ascii-webcam)
+Project Link: [https://github.com/AdityaSah2030/ascii-webcam](https://github.com/AdityaSah2030/ascii-webcam)
 
 ---
 
