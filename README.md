@@ -1,24 +1,171 @@
-# ASCII Webcam 📷➡️📝
+# ASCII Webcam - Real-Time ASCII Art Converter
 
-Transform your live webcam feed into mesmerizing ASCII art in real-time! This Python application converts video streams into text-based artwork that you can capture and save.
+An elegant Python application that transforms your live webcam feed into mesmerizing ASCII art in real-time. Designed with optimized image processing for standard laptop webcams, allowing you to capture and save your ASCII masterpiece instantly.
 
-![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)
-![OpenCV](https://img.shields.io/badge/OpenCV-4.0+-green.svg)
-![License](https://img.shields.io/badge/license-MIT-purple.svg)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)
+---
 
-## 🎨 Features
+## Overview
 
-- **Real-Time Conversion** - See yourself transformed into ASCII art instantly
-- **Enhanced Image Processing** - Advanced algorithms for optimal clarity and contrast
-- **Adjustable Detail** - Control ASCII resolution with simple keyboard shortcuts
-- **Instant Capture** - Press 'c' to freeze and save your ASCII masterpiece
-- **Dual Output** - Saves both visual PNG and raw TXT format
-- **Optimized for Laptops** - Specially tuned for standard laptop webcams
-- **Mirror Mode** - Natural selfie-style horizontal flip
+Traditional video processing often focuses on high fidelity, but ASCII Webcam takes a creative approach by converting video streams into text-based artwork.
 
-## 🖼️ Demo
+The system uses advanced image processing techniques—including noise reduction, adaptive contrast enhancement, and edge sharpening—to ensure the generated ASCII art is clear and detailed. It maps pixel brightness to a carefully selected ASCII character set, optimizing the visual output for real-time display and capturing.
+
+---
+
+## Key Features
+
+### 📸 Real-Time Conversion
+- Instantaneous video-to-ASCII transformation
+- High-performance rendering
+- Smooth real-time display
+
+### 🧠 Enhanced Image Processing
+- Bilateral filtering for noise reduction
+- CLAHE (Contrast Limited Adaptive Histogram Equalization)
+- Edge sharpening for distinct subject features
+- Aspect-ratio aware resizing (optimized for 16:9)
+
+### 🎛️ Interactive Controls
+- Adjustable detail levels (`+` / `-` keys)
+- Instant capture functionality (`c` key)
+- Resume live feed smoothly (`r` key)
+- Natural selfie-style mirror mode
+
+### 💾 Dual Output format
+- Saves visual PNG representations
+- Saves raw TXT format for direct text copying
+- Automatic timestamping for captured files
+
+---
+
+## System Architecture
+
+```text
+                ┌─────────────────┐
+                │  Webcam Input   │
+                │     (Frame)     │
+                └────────┬────────┘
+                         │
+                         ▼
+                ┌─────────────────┐
+                │ Preprocessing   │
+                │ (Grayscale,     │
+                │  Denoise, CLAHE)│
+                └────────┬────────┘
+                         │
+                         ▼
+                ┌─────────────────┐
+                │ Edge Sharpening &│
+                │ Resizing        │
+                └────────┬────────┘
+                         │
+                         ▼
+                ┌─────────────────┐
+                │ ASCII Mapping   │
+                │ (Brightness to  │
+                │  Characters)    │
+                └────────┬────────┘
+                         │
+                         ▼
+                ┌─────────────────┐
+                │ Rendering &     │
+                │ Display         │
+                └─────────────────┘
 ```
+
+---
+
+## Tech Stack
+
+### Core
+- Python 3.7+
+
+### Computer Vision & Processing
+- OpenCV (`opencv-python`)
+- NumPy
+
+### Image Rendering
+- Pillow (`PIL`)
+
+---
+
+## Project Structure
+
+```text
+ascii-webcam/
+│
+├── src/
+│   ├── config.py           # Configuration and ASCII char sets
+│   ├── processor.py        # Image processing & rendering logic
+│   └── main.py             # Main webcam loop & interaction
+│
+├── run.py                  # Application entry point
+├── requirements.txt        # Dependencies
+├── README.md               # Documentation
+└── LICENSE                 # MIT License
+```
+
+---
+
+## Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/AdityaSah2030/ascii-webcam.git
+cd ascii-webcam
+```
+
+### Create Virtual Environment (Optional)
+
+#### Linux / macOS
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+#### Windows
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Usage
+
+### Run the Application
+
+```bash
+python run.py
+```
+
+### Keyboard Controls
+
+| Key | Action |
+|-----|--------|
+| **`c`** | Capture current frame and save |
+| **`r`** | Resume live feed after capture |
+| **`+`** / **`=`** | Increase ASCII detail (more characters) |
+| **`-`** / **`_`** | Decrease ASCII detail (fewer characters) |
+| **`q`** | Quit application |
+
+### Output Files
+When you press `c`, the application automatically saves your files in the current directory:
+- `ascii_capture_YYYYMMDD_HHMMSS.png` - Visual representation
+- `ascii_capture_YYYYMMDD_HHMMSS.txt` - Raw ASCII text
+
+---
+
+## Example Output
+
+```text
 @@@@@@@@##########%%%%%%%%%*********+++++++=====-----:::::.........
 @@@@######%%%%%%****+++===---:::.....
 @@####%%%%**++==--::..
@@ -28,101 +175,12 @@ Transform your live webcam feed into mesmerizing ASCII art in real-time! This Py
 %=.
 ```
 
-## 📋 Requirements
+---
 
-- Python 3.7 or higher
-- Webcam (built-in or external)
-
-### Dependencies
-
-- **OpenCV** (`opencv-python`) - Computer vision operations
-- **Pillow** (`PIL`) - Image rendering
-- **NumPy** - Array operations
-
-## 🚀 Installation
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/AdityaSah2030/ascii-webcam.git
-cd ascii-webcam
-```
-
-### 2. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-Or install manually:
-```bash
-pip install opencv-python pillow numpy
-```
-
-### 3. Run the Application
-```bash
-python main.py
-```
-
-## 🎮 Usage
-
-### Keyboard Controls
-
-| Key | Action |
-|-----|--------|
-| **`c`** | Capture current frame and save |
-| **`r`** | Resume live feed after capture |
-| **`+`** or **`=`** | Increase ASCII detail (more characters) |
-| **`-`** or **`_`** | Decrease ASCII detail (fewer characters) |
-| **`q`** | Quit application |
-
-### Basic Workflow
-
-1. **Launch** the application
-```bash
-   python main.py
-```
-
-2. **Position yourself** in front of the webcam
-
-3. **Adjust detail** using `+` and `-` keys for optimal clarity
-
-4. **Capture** your ASCII art by pressing `c`
-
-5. **Find your files** in the same directory:
-   - `ascii_capture_YYYYMMDD_HHMMSS.png` - Visual representation
-   - `ascii_capture_YYYYMMDD_HHMMSS.txt` - Raw ASCII text
-
-## 🛠️ How It Works
-
-The application follows a sophisticated multi-step process:
-
-### 1. Capture
-Grabs live frames from your webcam at 640x480 resolution
-
-### 2. Preprocessing
-- Converts to grayscale
-- Applies bilateral filtering (noise reduction)
-- Uses CLAHE (Contrast Limited Adaptive Histogram Equalization)
-- Sharpens edges for better detail
-
-### 3. ASCII Mapping
-Maps pixel brightness to ASCII characters:
-```
-@ # % * + = - : . (space)
-↑                      ↑
-Darkest           Lightest
-```
-
-### 4. Rendering
-Creates a visual representation using monospace fonts for display
-
-### 5. Output
-Saves both image and text formats with timestamp
-
-## 🎨 Customization
+## Customization
 
 ### Change ASCII Character Set
-
-Edit line 27 in `main.py`:
+Edit `src/config.py` to modify the characters used for brightness mapping:
 ```python
 # For more detail (extended character set)
 ASCII_CHARS = ['█', '▓', '▒', '░', '@', '#', '%', '*', '+', '=', '-', ':', '.', ' ']
@@ -131,130 +189,32 @@ ASCII_CHARS = ['█', '▓', '▒', '░', '@', '#', '%', '*', '+', '=', '-', ':
 ASCII_CHARS = ['@', '#', '*', '.', ' ']
 ```
 
-### Adjust Default ASCII Width
-
-Edit line 262:
+### Adjust Camera Resolution
+Edit `src/main.py` (lines ~58-59):
 ```python
-ascii_width = 160  # Change this value (60-240 recommended)
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 ```
-
-### Modify Camera Resolution
-
-Edit lines 257-258:
-```python
-cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)  # Width in pixels
-cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)  # Height in pixels
-```
-
-### Change Font Size
-
-Edit line 275:
-```python
-ascii_image = create_ascii_image(ascii_art, font_size=7)  # Increase for larger text
-```
-
-## 🐛 Troubleshooting
-
-### Camera Not Detected
-
-**Issue:** `Error: Could not find any working webcam`
-
-**Solutions:**
-- Ensure no other application is using the webcam
-- Check camera permissions in system settings
-- Try changing the camera index in the code
-- On Windows, ensure camera drivers are installed
-
-### Low Quality ASCII Output
-
-**Solutions:**
-- Press `+` multiple times to increase detail
-- Improve lighting in your environment
-- Move closer to the camera
-- Clean your webcam lens
-
-### Application Crashes on Startup
-
-**Solutions:**
-- Verify all dependencies are installed: `pip list | grep -E "opencv|PIL|numpy"`
-- Update packages: `pip install --upgrade opencv-python pillow numpy`
-- Try running with administrator privileges
-
-### Warnings About Camera Properties
-
-**Note:** These warnings are harmless and don't affect functionality. The camera will still work correctly.
-
-## 📁 Project Structure
-```
-ascii-webcam/
-├── main.py                  # Main application
-├── requirements.txt         # Python dependencies
-├── README.md                # This file
-├── LICENSE                  # MIT License
-├── .gitignore               # Git ignore rules
-└── ascii_capture_*.png      # Generated capture files (not tracked)
-└── ascii_capture_*.txt      # Generated text files (not tracked)
-```
-
-## 🔧 Technical Details
-
-### Image Processing Pipeline
-
-1. **Bilateral Filter** - Reduces noise while preserving edges
-2. **CLAHE** - Adaptive histogram equalization for better contrast
-3. **Sharpening Kernel** - Enhances facial features and details
-4. **Gaussian Blur** - Smooths harsh edges from sharpening
-
-### Optimization Features
-
-- **Aspect ratio correction** (0.55 factor for character height/width)
-- **Mirror flip** for natural selfie view
-- **DirectShow backend** (Windows) for better camera compatibility
-- **Multi-platform font support** (Linux, Windows, macOS)
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/AmazingFeature`)
-3. **Commit** your changes (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** to the branch (`git push origin feature/AmazingFeature`)
-5. **Open** a Pull Request
-
-### Ideas for Enhancement
-
-- [ ] Color ASCII art mode
-- [ ] Video recording capability
-- [ ] Web interface using Flask
-- [ ] Real-time filters and effects
-- [ ] GIF export functionality
-- [ ] Multiple camera support
-- [ ] Face detection auto-crop
-- [ ] Social media sharing integration
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Inspired by classic ASCII art and text-based graphics
-- Built with OpenCV, Pillow, and NumPy
-- Special thanks to the open-source community
-
-## 📧 Contact
-
-**Aditya Sah** - [@AdityaSah2030](https://github.com/AdityaSah2030)
-
-Project Link: [https://github.com/AdityaSah2030/ascii-webcam](https://github.com/AdityaSah2030/ascii-webcam)
 
 ---
 
-<div align="center">
+## Troubleshooting
 
-### ⭐ If you found this project helpful, please give it a star!
+### Camera Not Detected
+- Ensure no other application is using the webcam.
+- Check camera permissions in system settings.
+- If using an external camera, it may be on a different index.
 
-Made with ❤️ and Python
+### Low Quality ASCII Output
+- Press `+` multiple times to increase detail resolution.
+- Improve ambient lighting in your environment.
 
-</div>
+---
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+### ⭐ If you found this project helpful, please consider giving it a star on GitHub!
